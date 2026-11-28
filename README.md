@@ -1,6 +1,6 @@
 # WEBAPPSCRAFT — Website v5
 
-Apple-inspired, responsive one-page website. **No build step, no dependencies, no frameworks** — just one HTML file plus a small showreel video.
+Eco-kinetic, Apple-inspired responsive one-page website. **No build step, no dependencies, no frameworks** — just one HTML file plus a small showreel video. Deep forest green, cream and mint replace the old light surface, with powder blue, lavender and peach kept as accents.
 
 **Repository:** https://github.com/sourabhkumhar10-code/WEBAPPSCRAFT  
 **Live demo:** https://webcraft-apple.surge.sh/
@@ -43,18 +43,18 @@ WEBAPPSCRAFT_v5_Final/
 
 - Sections: Hero, Services, Process, Portfolio, **Projects**, About, Testimonials, Contact
 - Animated female designer illustration in the hero (gentle hair sway, blink, wave and screen glow) plus a coordinated entrance
-- Showreel video with play/pause control, autoplay muted, pauses off-screen — now featuring the same character in motion
+- 8-second H.264 showreel in the new green kinetic-typography style, with play/pause control, muted autoplay and off-screen pausing
 - Filterable project library: Websites, UI/UX, Mobile apps, E-commerce, Backend & API, Maintenance & Growth — click any card for a detail sheet
 - Six curated open-source projects (shadcn/ui, Cal.com, Bluesky, Medusa, Supabase, Grafana), each with a real project image, full working link, author credit, and repo + live-demo links
 - Original custom ring-and-dot cursor on precise pointers (native cursor stays on touch and with reduced motion)
-- Pastel powder blue / lavender / peach accents on a light Apple-style surface
+- Deep green / cream / mint eco-kinetic system: orbiting rings, staggered typography, calm scroll reveals and responsive chapter alternation; powder blue, lavender and peach survive as accents
 - Responsive at mobile, tablet and desktop; reduced-motion and reduced-transparency support
 
 ## Quick edits
 
 | Want to change | Look for |
 | --- | --- |
-| Colors / type tokens | `:root` near the top of the `<style>` block in `index.html` |
+| Colors / type tokens | `ECO KINETIC LAYER` near the bottom of the `<style>` block in `index.html` |
 | Filter categories + project cards | `id="pjGrid"` in `index.html` |
 | Hero copy | `<section id="hero">` |
 | Showreel text / video | `class="showreel"` and `assets/showreel.mp4` |
