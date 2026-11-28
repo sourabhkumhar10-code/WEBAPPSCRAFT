@@ -850,6 +850,8 @@ footer{background:linear-gradient(180deg,#F5F5F7,#EFEFF4);border-top:1px solid r
 .pj-modal-body p{font-size:.95rem;line-height:1.6;color:var(--apple-mut)}
 .pj-modal-meta{margin-top:22px;padding-top:18px;border-top:1px solid rgba(0,0,0,.07);font-size:.78rem;color:#86868B}
 .pj-modal-body .btn-p{margin-top:20px;font-size:.85rem;padding:12px 20px}
+.pj-modal-repo[hidden]{display:none!important}
+.pj-modal-repo{margin-top:20px;font-size:.85rem;padding:12px 20px}
 body.pj-locked{overflow:hidden}
 /* extra categories — storefront, API and growth visuals */
 .pj-visual--code{background:radial-gradient(120% 100% at 80% 10%,rgba(141,185,240,.34),transparent 62%),linear-gradient(145deg,#F6F8FC,#EEF2F9)}
@@ -1255,10 +1257,10 @@ body.pj-locked{overflow:hidden}
   </div>
 
   <div class="pj-filters" role="tablist" aria-label="Project categories">
-    <button class="pj-filter" type="button" id="pjTabAll" role="tab" aria-selected="true" aria-controls="pjGrid" data-filter="all">All work <span>12</span></button>
-    <button class="pj-filter" type="button" id="pjTabWeb" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="website">Websites <span>2</span></button>
+    <button class="pj-filter" type="button" id="pjTabAll" role="tab" aria-selected="true" aria-controls="pjGrid" data-filter="all">All work <span>15</span></button>
+    <button class="pj-filter" type="button" id="pjTabWeb" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="website">Websites <span>3</span></button>
     <button class="pj-filter" type="button" id="pjTabUi" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="uiux">UI / UX <span>2</span></button>
-    <button class="pj-filter" type="button" id="pjTabApp" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="app">Mobile apps <span>2</span></button>
+    <button class="pj-filter" type="button" id="pjTabApp" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="app">Mobile apps <span>4</span></button>
     <button class="pj-filter" type="button" id="pjTabShop" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="ecommerce">E-commerce <span>2</span></button>
     <button class="pj-filter" type="button" id="pjTabApi" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="backend">Backend &amp; API <span>2</span></button>
     <button class="pj-filter" type="button" id="pjTabGrow" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="growth">Maintenance &amp; Growth <span>2</span></button>
@@ -1448,6 +1450,53 @@ body.pj-locked{overflow:hidden}
         <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
       </div>
     </article>
+
+    <article class="pj-card" data-cat="website" data-year="2026" data-link="https://github.com/sourabhkumhar10-code/type-zone-" data-demo="https://type-zone.vercel.app">
+      <div class="pj-visual" style="--a1:#8DB9F0;--a2:#E9E8F8" aria-hidden="true">
+        <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>type-zone.vercel.app</span></div>
+          <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Website</span>
+        <h3 class="pj-title">Type Zone</h3>
+        <p class="pj-desc">A typing game hub with speed challenges, word drills and a clean game-zone UI.</p>
+        <div class="pj-tags"><span>JavaScript</span><span>HTML / CSS</span><span>Games</span></div>
+        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="app" data-year="2026" data-link="https://github.com/sourabhkumhar10-code/Netflix-clone-apk">
+      <div class="pj-visual pj-visual--app" style="--a1:#E08A6B;--a2:#2A2442" aria-hidden="true">
+        <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
+          <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
+          <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Mobile app</span>
+        <h3 class="pj-title">Netflix Clone APK</h3>
+        <p class="pj-desc">A native Android streaming-style app with movie browsing, search, favourites and Firebase login.</p>
+        <div class="pj-tags"><span>Kotlin</span><span>Android</span><span>Firebase</span></div>
+        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="app" data-year="2026" data-link="https://github.com/sourabhkumhar10-code/pass-it-apk">
+      <div class="pj-visual pj-visual--app" style="--a1:#8DB9F0;--a2:#F5B69E" aria-hidden="true">
+        <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
+          <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
+          <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Mobile app</span>
+        <h3 class="pj-title">Pass It</h3>
+        <p class="pj-desc">A lightweight native Android app for fast, secure file sharing with smooth navigation.</p>
+        <div class="pj-tags"><span>Kotlin</span><span>Gradle</span><span>Android SDK</span></div>
+        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
   </div>
 
   <div class="pj-modal" id="pjModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pjModalTitle" inert>
@@ -1461,6 +1510,8 @@ body.pj-locked{overflow:hidden}
         <p id="pjModalDesc"></p>
         <div class="pj-tags" id="pjModalTags"></div>
         <div class="pj-modal-meta" id="pjModalMeta"></div>
+        <a class="btn-s pj-modal-repo" id="pjModalRepo" href="#" target="_blank" rel="noopener" hidden>View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-s pj-modal-repo" id="pjModalDemo" href="#" target="_blank" rel="noopener" hidden>Live demo <svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         <a class="btn-p" href="#contact" id="pjModalCta">Discuss a similar project</a>
       </div>
     </div>
@@ -2083,6 +2134,8 @@ body.pj-locked{overflow:hidden}
   var mDesc=document.getElementById('pjModalDesc');
   var mTags=document.getElementById('pjModalTags');
   var mMeta=document.getElementById('pjModalMeta');
+  var mRepo=document.getElementById('pjModalRepo');
+  var mDemo=document.getElementById('pjModalDemo');
   var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
   var lastFocus=null;
 
@@ -2126,7 +2179,11 @@ body.pj-locked{overflow:hidden}
     mCat.textContent=card.querySelector('.pj-cat').textContent;
     mTitle.textContent=card.querySelector('.pj-title').textContent;
     mDesc.textContent=card.querySelector('.pj-desc').textContent;
-    mMeta.textContent='Project '+(card.getAttribute('data-year')||'2025')+' · Designed & built by WEBAPPSCRAFT';
+    var repoUrl=card.getAttribute('data-link');
+    var demoUrl=card.getAttribute('data-demo');
+    mMeta.textContent='Project '+(card.getAttribute('data-year')||'2025')+(repoUrl?' · Source: GitHub · Built by Sourabh Kumhar':' · Designed & built by WEBAPPSCRAFT');
+    if(mRepo){ if(repoUrl){ mRepo.href=repoUrl; mRepo.hidden=false; } else { mRepo.hidden=true; } }
+    if(mDemo){ if(demoUrl){ mDemo.href=demoUrl; mDemo.hidden=false; } else { mDemo.hidden=true; } }
     var tags=[].map.call(card.querySelectorAll('.pj-tags span'),function(s){
       var el=document.createElement('span');
       el.textContent=s.textContent;
