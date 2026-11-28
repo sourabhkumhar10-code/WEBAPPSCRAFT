@@ -45,7 +45,7 @@ WEBAPPSCRAFT_v5_Final/
 - Animated female designer illustration in the hero (gentle hair sway, blink, wave and screen glow) plus a coordinated entrance
 - Showreel video with play/pause control, autoplay muted, pauses off-screen — now featuring the same character in motion
 - Filterable project library: Websites, UI/UX, Mobile apps, E-commerce, Backend & API, Maintenance & Growth — click any card for a detail sheet
-- Three real GitHub projects (Type Zone, Netflix Clone APK, Pass It) with repo + live-demo links in their detail sheets
+- GitHub-sourced projects: three personal repos plus six curated open-source picks (shadcn/ui, Cal.com, Bluesky, Medusa, Supabase, Grafana), each credited to its author with repo + live-demo links
 - Original custom ring-and-dot cursor on precise pointers (native cursor stays on touch and with reduced motion)
 - Pastel powder blue / lavender / peach accents on a light Apple-style surface
 - Responsive at mobile, tablet and desktop; reduced-motion and reduced-transparency support
