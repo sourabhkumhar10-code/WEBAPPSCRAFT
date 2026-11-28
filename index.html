@@ -788,7 +788,10 @@ footer{background:linear-gradient(180deg,#F5F5F7,#EFEFF4);border-top:1px solid r
 .pj-visual{position:relative;height:228px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 20% 10%,rgba(141,185,240,.38),transparent 60%),radial-gradient(120% 100% at 90% 90%,rgba(245,182,158,.36),transparent 62%),linear-gradient(145deg,#F7F9FE,#F3F2FC)}
 .pj-visual--uiux{background:radial-gradient(120% 100% at 85% 12%,rgba(233,232,248,.95),transparent 62%),linear-gradient(145deg,#FFFFFF,#EEF3FC)}
 .pj-visual--app{background:radial-gradient(120% 100% at 15% 90%,rgba(245,182,158,.46),transparent 62%),linear-gradient(145deg,#F8FAFF,#FDF4EF)}
-.pj-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(255,255,255,.42));pointer-events:none}
+.pj-visual::after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,transparent 62%,rgba(255,255,255,.42));pointer-events:none}
+.pj-shot{position:absolute;inset:0;z-index:2;overflow:hidden}
+.pj-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.pj-card:hover .pj-shot img{transform:scale(1.035)}
 .pj-device{width:78%;height:76%;background:#fff;border-radius:12px;border:1px solid rgba(0,0,0,.06);box-shadow:0 18px 40px rgba(30,58,96,.18);overflow:hidden;transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .pj-card:hover .pj-device{transform:rotate(0) translateY(-4px) scale(1.02)}
 .pj-device-top{height:22px;display:flex;align-items:center;gap:4px;padding:0 9px;background:#F5F5F7;border-bottom:1px solid rgba(0,0,0,.05)}
@@ -835,6 +838,8 @@ footer{background:linear-gradient(180deg,#F5F5F7,#EFEFF4);border-top:1px solid r
 .pj-tags span{font-size:.7rem;font-weight:500;color:#424245;background:#F5F5F7;border:1px solid rgba(0,0,0,.04);border-radius:99px;padding:3px 9px}
 .pj-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.8rem;font-weight:600;color:var(--apple-blue)}
 .pj-more svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.pj-more.pj-open{text-decoration:none}
+.pj-more.pj-open:hover{text-decoration:underline}
 .pj-card:hover .pj-more svg{transform:translateX(3px)}
 .pj-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s}
 .pj-modal.open{opacity:1;pointer-events:auto}
@@ -852,6 +857,8 @@ footer{background:linear-gradient(180deg,#F5F5F7,#EFEFF4);border-top:1px solid r
 .pj-modal-body .btn-p{margin-top:20px;font-size:.85rem;padding:12px 20px}
 .pj-modal-repo[hidden]{display:none!important}
 .pj-modal-repo{margin-top:20px;font-size:.85rem;padding:12px 20px}
+.pj-modal-url{margin-top:14px;font-size:.76rem;color:#86868B;word-break:break-all;line-height:1.45}
+.pj-modal-url[hidden]{display:none!important}
 body.pj-locked{overflow:hidden}
 /* extra categories — storefront, API and growth visuals */
 .pj-visual--code{background:radial-gradient(120% 100% at 80% 10%,rgba(141,185,240,.34),transparent 62%),linear-gradient(145deg,#F6F8FC,#EEF2F9)}
@@ -1453,6 +1460,7 @@ body.pj-locked{overflow:hidden}
 
     <article class="pj-card" data-cat="website" data-year="2026" data-link="https://github.com/sourabhkumhar10-code/type-zone-" data-demo="https://type-zone.vercel.app">
       <div class="pj-visual" style="--a1:#8DB9F0;--a2:#E9E8F8" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-type-zone.png" alt="Preview of Type Zone" decoding="async"></div>
         <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>type-zone.vercel.app</span></div>
           <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
         </div>
@@ -1462,12 +1470,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Type Zone</h3>
         <p class="pj-desc">A typing game hub with speed challenges, word drills and a clean game-zone UI.</p>
         <div class="pj-tags"><span>JavaScript</span><span>HTML / CSS</span><span>Games</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://type-zone.vercel.app" target="_blank" rel="noopener" aria-label="Open https://type-zone.vercel.app">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="app" data-year="2026" data-link="https://github.com/sourabhkumhar10-code/Netflix-clone-apk">
       <div class="pj-visual pj-visual--app" style="--a1:#E08A6B;--a2:#2A2442" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-netflix-clone.png" alt="Preview of Netflix Clone APK" decoding="async"></div>
         <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
           <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
           <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
@@ -1478,12 +1487,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Netflix Clone APK</h3>
         <p class="pj-desc">A native Android streaming-style app with movie browsing, search, favourites and Firebase login.</p>
         <div class="pj-tags"><span>Kotlin</span><span>Android</span><span>Firebase</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://github.com/sourabhkumhar10-code/Netflix-clone-apk" target="_blank" rel="noopener" aria-label="Open https://github.com/sourabhkumhar10-code/Netflix-clone-apk">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="app" data-year="2026" data-link="https://github.com/sourabhkumhar10-code/pass-it-apk">
       <div class="pj-visual pj-visual--app" style="--a1:#8DB9F0;--a2:#F5B69E" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-pass-it.png" alt="Preview of Pass It" decoding="async"></div>
         <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
           <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
           <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
@@ -1494,12 +1504,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Pass It</h3>
         <p class="pj-desc">A lightweight native Android app for fast, secure file sharing with smooth navigation.</p>
         <div class="pj-tags"><span>Kotlin</span><span>Gradle</span><span>Android SDK</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://github.com/sourabhkumhar10-code/pass-it-apk" target="_blank" rel="noopener" aria-label="Open https://github.com/sourabhkumhar10-code/pass-it-apk">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="uiux" data-year="2026" data-author="shadcn" data-link="https://github.com/shadcn-ui/ui" data-demo="https://ui.shadcn.com">
       <div class="pj-visual pj-visual--uiux" style="--a1:#E9E8F8;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-shadcn-ui.png" alt="Preview of shadcn/ui" decoding="async"></div>
         <div class="pj-board"><div class="pj-board-side"><i></i><i></i><i></i><i></i></div>
           <div class="pj-board-main"><b></b><span></span><span></span><div class="pj-swatches"><i></i><i></i><i></i></div></div>
         </div>
@@ -1509,12 +1520,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">shadcn/ui</h3>
         <p class="pj-desc">Composable, accessible components with thoughtful defaults — copy it, customize it, own it.</p>
         <div class="pj-tags"><span>React</span><span>TypeScript</span><span>Radix</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://ui.shadcn.com" target="_blank" rel="noopener" aria-label="Open https://ui.shadcn.com">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="website" data-year="2026" data-author="Cal.com" data-link="https://github.com/calcom/cal.diy" data-demo="https://cal.diy">
       <div class="pj-visual" style="--a1:#8DB9F0;--a2:#E9E8F8" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-cal-com.png" alt="Preview of Cal.com" decoding="async"></div>
         <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>cal.diy</span></div>
           <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
         </div>
@@ -1524,12 +1536,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Cal.com</h3>
         <p class="pj-desc">Open-source scheduling infrastructure with a beautifully simple booking flow.</p>
         <div class="pj-tags"><span>Next.js</span><span>TypeScript</span><span>Scheduling</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://cal.diy" target="_blank" rel="noopener" aria-label="Open https://cal.diy">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="app" data-year="2026" data-author="Bluesky" data-link="https://github.com/bluesky-social/social-app" data-demo="https://bsky.app">
       <div class="pj-visual pj-visual--app" style="--a1:#8DB9F0;--a2:#F5B69E" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-bluesky.png" alt="Preview of Bluesky Social" decoding="async"></div>
         <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
           <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
           <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
@@ -1540,12 +1553,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Bluesky Social</h3>
         <p class="pj-desc">A social app for web, iOS and Android, built on an open social protocol.</p>
         <div class="pj-tags"><span>React Native</span><span>TypeScript</span><span>AT Protocol</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://bsky.app" target="_blank" rel="noopener" aria-label="Open https://bsky.app">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="ecommerce" data-year="2026" data-author="Medusa" data-link="https://github.com/medusajs/medusa" data-demo="https://medusajs.com">
       <div class="pj-visual" style="--a1:#F5B69E;--a2:#E08A6B" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-medusa.png" alt="Preview of Medusa Commerce" decoding="async"></div>
         <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>medusajs.com</span></div>
           <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
         </div>
@@ -1555,12 +1569,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Medusa Commerce</h3>
         <p class="pj-desc">A flexible headless commerce platform with composable APIs and storefronts.</p>
         <div class="pj-tags"><span>Node.js</span><span>Commerce</span><span>React</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://medusajs.com" target="_blank" rel="noopener" aria-label="Open https://medusajs.com">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="backend" data-year="2026" data-author="Supabase" data-link="https://github.com/supabase/supabase" data-demo="https://supabase.com">
       <div class="pj-visual pj-visual--code" style="--a1:#E9E8F8;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-supabase.png" alt="Preview of Supabase" decoding="async"></div>
         <div class="pj-term"><div class="pj-term-top"><i></i><i></i><i></i><span>supabase/db ~ %</span></div>
           <div class="pj-code"><i></i><i></i><i></i><i></i><b>200 OK</b></div>
         </div>
@@ -1570,12 +1585,13 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Supabase</h3>
         <p class="pj-desc">Open-source Postgres with auth, storage and realtime APIs for modern apps.</p>
         <div class="pj-tags"><span>Postgres</span><span>Auth</span><span>Realtime</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://supabase.com" target="_blank" rel="noopener" aria-label="Open https://supabase.com">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
     <article class="pj-card" data-cat="growth" data-year="2026" data-author="Grafana Labs" data-link="https://github.com/grafana/grafana" data-demo="https://play.grafana.org">
       <div class="pj-visual pj-visual--growth" style="--a1:#8DB9F0;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-grafana.png" alt="Preview of Grafana" decoding="async"></div>
         <div class="pj-chart"><div class="pj-chart-head"><b></b><span>live dashboards</span></div>
           <div class="pj-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="pj-chart-foot"><i></i><i></i><i></i></div>
@@ -1586,7 +1602,7 @@ body.pj-locked{overflow:hidden}
         <h3 class="pj-title">Grafana</h3>
         <p class="pj-desc">Observability dashboards for metrics, logs and traces — with a rich live playground.</p>
         <div class="pj-tags"><span>Go</span><span>Dashboards</span><span>Observability</span></div>
-        <span class="pj-more">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        <a class="pj-more pj-open" href="https://play.grafana.org" target="_blank" rel="noopener" aria-label="Open https://play.grafana.org">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
   </div>
@@ -1602,6 +1618,7 @@ body.pj-locked{overflow:hidden}
         <p id="pjModalDesc"></p>
         <div class="pj-tags" id="pjModalTags"></div>
         <div class="pj-modal-meta" id="pjModalMeta"></div>
+        <div class="pj-modal-url" id="pjModalUrl" hidden></div>
         <a class="btn-s pj-modal-repo" id="pjModalRepo" href="#" target="_blank" rel="noopener" hidden>View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         <a class="btn-s pj-modal-repo" id="pjModalDemo" href="#" target="_blank" rel="noopener" hidden>Live demo <svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         <a class="btn-p" href="#contact" id="pjModalCta">Discuss a similar project</a>
@@ -2228,6 +2245,7 @@ body.pj-locked{overflow:hidden}
   var mMeta=document.getElementById('pjModalMeta');
   var mRepo=document.getElementById('pjModalRepo');
   var mDemo=document.getElementById('pjModalDemo');
+  var mUrl=document.getElementById('pjModalUrl');
   var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
   var lastFocus=null;
 
@@ -2276,6 +2294,7 @@ body.pj-locked{overflow:hidden}
     mMeta.textContent='Project '+(card.getAttribute('data-year')||'2025')+(repoUrl?' · Source: GitHub · By '+(card.getAttribute('data-author')||'Sourabh Kumhar'):' · Designed & built by WEBAPPSCRAFT');
     if(mRepo){ if(repoUrl){ mRepo.href=repoUrl; mRepo.hidden=false; } else { mRepo.hidden=true; } }
     if(mDemo){ if(demoUrl){ mDemo.href=demoUrl; mDemo.hidden=false; } else { mDemo.hidden=true; } }
+    if(mUrl){ var fullLink=demoUrl||repoUrl||''; mUrl.textContent=fullLink?fullLink:''; mUrl.hidden=!fullLink; }
     var tags=[].map.call(card.querySelectorAll('.pj-tags span'),function(s){
       var el=document.createElement('span');
       el.textContent=s.textContent;
@@ -2303,8 +2322,11 @@ body.pj-locked{overflow:hidden}
     c.setAttribute('aria-label','View details for '+title);
     c.addEventListener('click',function(){ openProject(c); });
     c.addEventListener('keydown',function(e){
+      if(e.target!==c) return;
       if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openProject(c); }
     });
+    var open=c.querySelector('.pj-open');
+    if(open) open.addEventListener('click',function(e){ e.stopPropagation(); });
   });
   closeBtn.addEventListener('click',closeProject);
   backdrop.addEventListener('click',closeProject);
