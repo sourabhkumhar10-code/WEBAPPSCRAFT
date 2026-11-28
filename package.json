@@ -1,0 +1,13 @@
+{
+  "name": "webappscraft-website",
+  "version": "5.0.0",
+  "private": true,
+  "description": "WEBAPPSCRAFT — Apple-inspired single-file website with showreel video and filterable project library",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
