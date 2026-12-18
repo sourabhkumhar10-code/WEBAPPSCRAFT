@@ -973,6 +973,161 @@ body.pj-locked{overflow:hidden}
 @media(prefers-reduced-transparency:reduce){
   .showreel-toggle{background:rgba(243,242,252,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* ============================================================
+   STYLE POLISH LAYER — richer depth, glow, and micro-interactions
+   (keeps blue/lavender/peach theme; respects reduced motion)
+   ============================================================ */
+:root{
+  --glow-blue: 0 18px 50px rgba(141,185,240,.28);
+  --glow-peach: 0 18px 50px rgba(245,182,158,.26);
+  --ring: 0 0 0 4px rgba(141,185,240,.18);
+}
+
+/* softer page ambience */
+body::before{
+  content:'';position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(700px 500px at 15% 20%, rgba(141,185,240,.18), transparent 65%),
+    radial-gradient(600px 460px at 85% 15%, rgba(245,182,158,.16), transparent 65%),
+    radial-gradient(800px 600px at 50% 85%, rgba(233,232,248,.55), transparent 70%);
+  filter:saturate(110%);
+}
+
+/* headline shimmer accent */
+.st em, .hl-serif{
+  background:linear-gradient(100deg,#4C86C8 0%,#8DB9F0 35%,#E08A6B 70%,#4C86C8 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shineText 8s linear infinite;
+}
+@keyframes shineText{to{background-position:220% center}}
+
+/* section label polish */
+.sl{
+  padding:7px 14px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(141,185,240,.18),rgba(233,232,248,.75),rgba(245,182,158,.16));
+  border:1px solid rgba(141,185,240,.18);
+  box-shadow:0 6px 18px rgba(46,99,166,.06);
+}
+.sl::before{box-shadow:0 0 0 4px rgba(141,185,240,.12)}
+
+/* premium cards */
+.sc,.ps,.pj-card,.form,.afloat,.hero-quote,.code-card{
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+.sc,.ps{
+  position:relative;
+  box-shadow:0 10px 30px rgba(30,58,96,.08), 0 1px 0 rgba(255,255,255,.7) inset;
+}
+.sc::after,.ps::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(141,185,240,.45),rgba(233,232,248,.2),rgba(245,182,158,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:.55;transition:opacity .35s ease;
+}
+.sc:hover,.ps:hover{
+  transform:translateY(-8px) scale(1.01);
+  box-shadow:0 28px 70px rgba(46,99,166,.16), 0 10px 24px rgba(245,182,158,.10);
+}
+.sc:hover::after,.ps:hover::after{opacity:1}
+.sc-ico{box-shadow:0 10px 24px rgba(141,185,240,.22)}
+
+/* project cards */
+.pj-card{
+  box-shadow:0 10px 28px rgba(30,58,96,.07);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+}
+.pj-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 30px 70px rgba(46,99,166,.16), 0 10px 26px rgba(245,182,158,.10);
+  border-color:rgba(141,185,240,.35);
+}
+.pj-visual{overflow:hidden}
+.pj-visual img, .pj-shot{transition:transform .7s cubic-bezier(.2,.8,.2,1), filter .5s ease}
+.pj-card:hover .pj-visual img, .pj-card:hover .pj-shot{transform:scale(1.045);filter:saturate(1.06) contrast(1.02)}
+.pj-tags span{
+  background:linear-gradient(135deg,rgba(141,185,240,.16),rgba(233,232,248,.8));
+  border:1px solid rgba(141,185,240,.18);
+}
+
+/* filter pills */
+.pj-filter{
+  transition:all .25s cubic-bezier(.2,.8,.2,1);
+}
+.pj-filter:hover{transform:translateY(-2px);background:rgba(141,185,240,.12);color:var(--ink)}
+.pj-filter[aria-selected="true"]{
+  background:linear-gradient(135deg,rgba(141,185,240,.28),rgba(233,232,248,.95),rgba(245,182,158,.22)) !important;
+  box-shadow:0 8px 20px rgba(46,99,166,.12);
+}
+
+/* buttons */
+.btn-p,.ncta,.fsub{
+  position:relative;overflow:hidden;
+  box-shadow:0 12px 28px rgba(141,185,240,.28);
+}
+.btn-p::before,.ncta::before,.fsub::before{
+  content:'';position:absolute;top:0;left:-120%;width:80%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);transition:left .7s ease;
+}
+.btn-p:hover::before,.ncta:hover::before,.fsub:hover::before{left:140%}
+.btn-p:hover,.ncta:hover,.fsub:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(76,134,200,.30)}
+.btn-s:hover{box-shadow:var(--glow-peach);transform:translateY(-3px)}
+
+/* nav */
+nav{box-shadow:0 10px 30px rgba(30,58,96,.08), 0 1px 0 rgba(255,255,255,.8) inset}
+.nls a{letter-spacing:.01em}
+
+/* hero visual cards */
+.hchip,.code-card,.hero-quote,.afloat{
+  box-shadow:0 16px 40px rgba(30,58,96,.12);
+  border:1px solid rgba(141,185,240,.22);
+}
+.hchip:hover,.code-card:hover{transform:translateY(-4px) rotate(0deg)}
+
+/* marquee */
+.mq-wrap{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.7);
+}
+.mq-item{font-weight:600;letter-spacing:.14em}
+
+/* testimonials / stats */
+.tcard{box-shadow:0 16px 40px rgba(30,58,96,.08)}
+.stat,.fstat{
+  padding:10px 0;
+}
+.sn{background:linear-gradient(100deg,#2E63A6,#8DB9F0,#E08A6B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* form */
+.fi:focus,.fse:focus,.fta:focus{
+  transform:translateY(-1px);
+  box-shadow:0 0 0 4px rgba(141,185,240,.16), 0 10px 24px rgba(141,185,240,.10);
+}
+
+/* footer */
+footer{position:relative;overflow:hidden}
+footer::before{
+  content:'';position:absolute;top:-120px;right:-80px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,182,158,.35),transparent 68%);pointer-events:none;
+}
+
+/* images */
+.pi img{transition:transform .9s cubic-bezier(.2,.8,.2,1), filter .6s ease}
+.pi:hover img{transform:scale(1.05);filter:saturate(1.05)}
+
+/* selection / scrollbar richer */
+::selection{background:rgba(141,185,240,.35);color:#0F1E36}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#B9D2F2,#E9CFC3);border-radius:99px}
+
+@media (prefers-reduced-motion: reduce){
+  .st em,.hl-serif{animation:none}
+  .sc:hover,.ps:hover,.pj-card:hover,.btn-p:hover,.ncta:hover,.fsub:hover,.btn-s:hover,
+  .pj-card:hover .pj-visual img,.pj-card:hover .pj-shot,.pi:hover img{transform:none}
+  .btn-p::before,.ncta::before,.fsub::before{display:none}
+}
 </style>
 </head>
 <body>
