@@ -773,6 +773,9 @@ footer{background:linear-gradient(180deg,#DCEBFA 0%,#E9E8F8 55%,#F4E4DC 100%);bo
 #projects{background:linear-gradient(180deg,rgba(233,232,248,.9) 0%,rgba(220,235,250,.55) 50%,rgba(248,238,233,.78) 100%);border-top:1px solid rgba(0,0,0,.05)}
 #projects .ptop{margin-bottom:26px}
 #projects .ss{margin-top:.9rem;max-width:58ch}
+.pj-empty{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px;border:1px solid rgba(0,0,0,.06);border-radius:22px;background:linear-gradient(135deg,rgba(141,185,240,.16),rgba(233,232,248,.72) 55%,rgba(245,182,158,.16));box-shadow:0 10px 30px rgba(46,99,166,.06)}
+.pj-empty-tag{font-family:var(--F);font-weight:600;font-size:.8rem;letter-spacing:.03em;color:var(--ink);padding:6px 13px;border-radius:999px;background:rgba(233,232,248,.9);border:1px solid rgba(141,185,240,.28);white-space:nowrap}
+.pj-empty-txt{margin:0;font-size:.92rem;line-height:1.55;color:var(--apple-mut)}
 .pj-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;padding:6px;width:fit-content;max-width:100%;background:rgba(233,232,248,.82);border:1px solid rgba(0,0,0,.06);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
 .pj-filter{font-family:var(--F);font-size:.86rem;font-weight:500;color:var(--apple-mut);background:transparent;border:1px solid transparent;border-radius:999px;padding:9px 17px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .22s,color .22s,box-shadow .22s,transform .2s}
 .pj-filter span{font-size:.7rem;line-height:1.5;color:#86868B;background:rgba(0,0,0,.05);border-radius:99px;padding:1px 7px}
@@ -1420,7 +1423,21 @@ footer::before{
     <a class="btn-s" href="#contact" style="white-space:nowrap">Start a project</a>
   </div>
 
-  </section>
+  <div class="pj-filters" role="tablist" aria-label="Project categories">
+    <button class="pj-filter" type="button" id="pjTabAll" role="tab" aria-selected="true" aria-controls="pjEmpty" data-filter="all" data-label="All work">All work</button>
+    <button class="pj-filter" type="button" id="pjTabWeb" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="website" data-label="Websites">Websites</button>
+    <button class="pj-filter" type="button" id="pjTabUi" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="uiux" data-label="UI / UX">UI / UX</button>
+    <button class="pj-filter" type="button" id="pjTabApp" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="app" data-label="Mobile apps">Mobile apps</button>
+    <button class="pj-filter" type="button" id="pjTabShop" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="ecommerce" data-label="E-commerce">E-commerce</button>
+    <button class="pj-filter" type="button" id="pjTabApi" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="backend" data-label="Backend &amp; API">Backend &amp; API</button>
+    <button class="pj-filter" type="button" id="pjTabGrow" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="growth" data-label="Maintenance &amp; Growth">Maintenance &amp; Growth</button>
+  </div>
+
+  <div class="pj-empty" id="pjEmpty" role="tabpanel" aria-live="polite" aria-labelledby="pjTabAll">
+    <span class="pj-empty-tag" id="pjEmptyTag">All work</span>
+    <p class="pj-empty-txt" id="pjEmptyTxt">Fresh projects are being crafted — new work will be published here soon.</p>
+  </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about">
@@ -2023,122 +2040,46 @@ footer::before{
 })();
 </script>
 <script>
-/* project explorer — category filters + detail sheet, keyboard friendly */
+/* project categories — accessible tab pills + coming-soon state */
 (function(){
-  var grid=document.getElementById('pjGrid');
-  var modal=document.getElementById('pjModal');
-  if(!grid||!modal) return;
   var tabs=[].slice.call(document.querySelectorAll('.pj-filter'));
-  var cards=[].slice.call(grid.querySelectorAll('.pj-card'));
-  var closeBtn=document.getElementById('pjClose');
-  var backdrop=document.getElementById('pjBackdrop');
-  var mVisual=document.getElementById('pjModalVisual');
-  var mCat=document.getElementById('pjModalCat');
-  var mTitle=document.getElementById('pjModalTitle');
-  var mDesc=document.getElementById('pjModalDesc');
-  var mTags=document.getElementById('pjModalTags');
-  var mMeta=document.getElementById('pjModalMeta');
-  var mRepo=document.getElementById('pjModalRepo');
-  var mDemo=document.getElementById('pjModalDemo');
-  var mUrl=document.getElementById('pjModalUrl');
-  var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var lastFocus=null;
-
-  function select(category,btn){
+  var panel=document.getElementById('pjEmpty');
+  var tag=document.getElementById('pjEmptyTag');
+  var txt=document.getElementById('pjEmptyTxt');
+  if(!tabs.length || !panel || !tag || !txt) return;
+  var msgs={
+    all:'Fresh projects are being crafted — new work will be published here soon.',
+    website:'Websites — new builds are being crafted, coming soon.',
+    uiux:'UI / UX — fresh interface work is coming soon.',
+    app:'Mobile apps — new app projects are coming soon.',
+    ecommerce:'E-commerce — new storefront builds are coming soon.',
+    backend:'Backend & API — fresh engineering work is coming soon.',
+    growth:'Maintenance & Growth — new growth work is coming soon.'
+  };
+  function select(tab,focus){
+    var key=tab.getAttribute('data-filter')||'all';
     tabs.forEach(function(t){
-      var active=(t===btn);
-      t.setAttribute('aria-selected',active?'true':'false');
-      t.tabIndex=active?0:-1;
+      var on=t===tab;
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
     });
-    grid.setAttribute('aria-labelledby',btn.id);
-    var shown=0;
-    cards.forEach(function(c){
-      var show=(category==='all'||c.getAttribute('data-cat')===category);
-      c.hidden=!show;
-      c.style.animation='none';
-      c.style.animationDelay='';
-      if(show&&!RM.matches){
-        c.style.animationDelay=(shown++*.045)+'s';
-        void c.offsetWidth;
-        c.style.animation='pjIn .42s var(--ease) both';
-      } else { c.style.animation=''; }
-    });
+    tag.textContent=tab.getAttribute('data-label')||'All work';
+    txt.textContent=msgs[key]||msgs.all;
+    panel.setAttribute('aria-labelledby',tab.id);
+    if(focus) tab.focus();
   }
-
   tabs.forEach(function(t){
-    t.addEventListener('click',function(){ select(t.getAttribute('data-filter'),t); });
+    t.addEventListener('click',function(){ select(t,false); });
     t.addEventListener('keydown',function(e){
       var i=tabs.indexOf(t),next=null;
       if(e.key==='ArrowRight'||e.key==='ArrowDown') next=tabs[(i+1)%tabs.length];
       else if(e.key==='ArrowLeft'||e.key==='ArrowUp') next=tabs[(i-1+tabs.length)%tabs.length];
       else if(e.key==='Home') next=tabs[0];
       else if(e.key==='End') next=tabs[tabs.length-1];
-      if(next){ e.preventDefault(); next.focus(); select(next.getAttribute('data-filter'),next); }
+      if(next){ e.preventDefault(); select(next,true); }
     });
   });
-
-  function openProject(card){
-    lastFocus=(document.activeElement&&document.activeElement!==document.body)?document.activeElement:card;
-    var visual=card.querySelector('.pj-visual');
-    mVisual.replaceChildren(visual?visual.cloneNode(true):document.createComment(''));
-    mCat.textContent=card.querySelector('.pj-cat').textContent;
-    mTitle.textContent=card.querySelector('.pj-title').textContent;
-    mDesc.textContent=card.querySelector('.pj-desc').textContent;
-    var repoUrl=card.getAttribute('data-link');
-    var demoUrl=card.getAttribute('data-demo');
-    mMeta.textContent='Project '+(card.getAttribute('data-year')||'2025')+(repoUrl?' · Source: GitHub · By '+(card.getAttribute('data-author')||'Sourabh Kumhar'):' · Designed & built by WEBAPPSCRAFT');
-    if(mRepo){ if(repoUrl){ mRepo.href=repoUrl; mRepo.hidden=false; } else { mRepo.hidden=true; } }
-    if(mDemo){ if(demoUrl){ mDemo.href=demoUrl; mDemo.hidden=false; } else { mDemo.hidden=true; } }
-    if(mUrl){ var fullLink=demoUrl||repoUrl||''; mUrl.textContent=fullLink?fullLink:''; mUrl.hidden=!fullLink; }
-    var tags=[].map.call(card.querySelectorAll('.pj-tags span'),function(s){
-      var el=document.createElement('span');
-      el.textContent=s.textContent;
-      return el;
-    });
-    mTags.replaceChildren.apply(mTags,tags);
-    modal.removeAttribute('inert');
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden','false');
-    document.body.classList.add('pj-locked');
-    closeBtn.focus({preventScroll:true});
-  }
-  function closeProject(){
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden','true');
-    modal.setAttribute('inert','');
-    document.body.classList.remove('pj-locked');
-    if(lastFocus&&lastFocus.focus) lastFocus.focus();
-  }
-
-  cards.forEach(function(c){
-    c.setAttribute('role','button');
-    c.setAttribute('tabindex','0');
-    var title=c.querySelector('.pj-title').textContent;
-    c.setAttribute('aria-label','View details for '+title);
-    c.addEventListener('click',function(){ openProject(c); });
-    c.addEventListener('keydown',function(e){
-      if(e.target!==c) return;
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openProject(c); }
-    });
-    var open=c.querySelector('.pj-open');
-    if(open) open.addEventListener('click',function(e){ e.stopPropagation(); });
-  });
-  closeBtn.addEventListener('click',closeProject);
-  backdrop.addEventListener('click',closeProject);
-  document.getElementById('pjModalCta').addEventListener('click',function(){ closeProject(); });
-  document.addEventListener('keydown',function(e){
-    if(!modal.classList.contains('open')) return;
-    if(e.key==='Escape'){ closeProject(); return; }
-    if(e.key==='Tab'){
-      var f=[].slice.call(modal.querySelectorAll('button, a[href]'));
-      if(!f.length) return;
-      var first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
-      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
-    }
-  });
-
-  select('all',tabs[0]);
+  select(tabs[0],false);
 })();
 </script>
 </body>
