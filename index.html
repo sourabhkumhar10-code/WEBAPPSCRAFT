@@ -24,6 +24,7 @@
   --blue-dd:#2E63A6;
   --lav:#E9E8F8;
   --lav-2:#F3F2FC;
+  --lav-light:#F4F4FC;
   --peach:#F5B69E;
   --peach-d:#E08A6B;
   --ink:#0F1E36;
@@ -773,9 +774,6 @@ footer{background:linear-gradient(180deg,#DCEBFA 0%,#E9E8F8 55%,#F4E4DC 100%);bo
 #projects{background:linear-gradient(180deg,rgba(233,232,248,.9) 0%,rgba(220,235,250,.55) 50%,rgba(248,238,233,.78) 100%);border-top:1px solid rgba(0,0,0,.05)}
 #projects .ptop{margin-bottom:26px}
 #projects .ss{margin-top:.9rem;max-width:58ch}
-.pj-empty{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px;border:1px solid rgba(0,0,0,.06);border-radius:22px;background:linear-gradient(135deg,rgba(141,185,240,.16),rgba(233,232,248,.72) 55%,rgba(245,182,158,.16));box-shadow:0 10px 30px rgba(46,99,166,.06)}
-.pj-empty-tag{font-family:var(--F);font-weight:600;font-size:.8rem;letter-spacing:.03em;color:var(--ink);padding:6px 13px;border-radius:999px;background:rgba(233,232,248,.9);border:1px solid rgba(141,185,240,.28);white-space:nowrap}
-.pj-empty-txt{margin:0;font-size:.92rem;line-height:1.55;color:var(--apple-mut)}
 .pj-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;padding:6px;width:fit-content;max-width:100%;background:rgba(233,232,248,.82);border:1px solid rgba(0,0,0,.06);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
 .pj-filter{font-family:var(--F);font-size:.86rem;font-weight:500;color:var(--apple-mut);background:transparent;border:1px solid transparent;border-radius:999px;padding:9px 17px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .22s,color .22s,box-shadow .22s,transform .2s}
 .pj-filter span{font-size:.7rem;line-height:1.5;color:#86868B;background:rgba(0,0,0,.05);border-radius:99px;padding:1px 7px}
@@ -1125,6 +1123,89 @@ footer::before{
 ::selection{background:rgba(141,185,240,.35);color:#0F1E36}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#B9D2F2,#E9CFC3);border-radius:99px}
 
+/* ===== PROJECT SHOWCASE POLISH ===== */
+#projects{position:relative;overflow:hidden;isolation:isolate}
+#projects::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(58% 46% at 10% 6%,rgba(141,185,240,.26),transparent 70%),radial-gradient(52% 44% at 94% 92%,rgba(245,182,158,.22),transparent 72%);
+}
+#projects>.ptop,#projects>.pj-filters,#projects>.pj-grid{position:relative;z-index:1}
+
+/* cards: theme glass, gradient ring and lifted hover */
+.pj-card{
+  position:relative;
+  background:linear-gradient(180deg,rgba(243,242,252,.97) 0%,rgba(233,232,248,.88) 55%,rgba(248,232,225,.76) 100%);
+  border:1px solid rgba(141,185,240,.24);
+  box-shadow:0 10px 28px rgba(30,58,96,.07), 0 1px 0 rgba(255,255,255,.75) inset;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .45s ease;
+}
+.pj-card::after{
+  content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(140deg,rgba(141,185,240,.20),transparent 36%,transparent 64%,rgba(245,182,158,.18));
+  opacity:0;transition:opacity .4s ease;
+}
+.pj-card:hover,.pj-card:focus-visible{
+  transform:translateY(-7px);
+  border-color:rgba(141,185,240,.48);
+  box-shadow:0 26px 58px rgba(46,99,166,.16), 0 10px 24px rgba(245,182,158,.12), 0 1px 0 rgba(255,255,255,.85) inset;
+}
+.pj-card:hover::after,.pj-card:focus-visible::after{opacity:1}
+
+/* real project screenshots: edge fade + light sweep */
+.pj-shot::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(29,29,31,.05) 0%,transparent 24%,transparent 62%,rgba(233,232,248,.38) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.pj-shot::before{
+  content:'';position:absolute;top:0;left:-70%;width:55%;height:100%;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.36),transparent);
+  transform:skewX(-16deg);transition:left .85s cubic-bezier(.2,.8,.2,1);
+}
+.pj-card:hover .pj-shot::before,.pj-card:focus-visible .pj-shot::before{left:130%}
+.pj-visual img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* body content */
+.pj-body{position:relative;z-index:2;background:linear-gradient(180deg,transparent,rgba(255,255,255,.28))}
+.pj-card .pj-cat{
+  display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(141,185,240,.24),rgba(233,232,248,.88));
+  border:1px solid rgba(141,185,240,.26);color:var(--blue-dd);
+}
+.pj-more{transition:color .3s ease,gap .3s ease}
+.pj-card:hover .pj-more,.pj-card:focus-visible .pj-more{color:var(--blue-dd);gap:8px}
+
+/* category filter pills + count badges */
+.pj-filters{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(46,99,166,.07), 0 1px 0 rgba(255,255,255,.7) inset}
+.pj-filter span{
+  background:linear-gradient(135deg,rgba(141,185,240,.26),rgba(233,232,248,.9));
+  color:var(--blue-dd);font-weight:600;border:1px solid rgba(141,185,240,.22);
+}
+.pj-filter[aria-selected="true"] span{
+  background:linear-gradient(135deg,rgba(141,185,240,.95),rgba(245,182,158,.82));
+  color:#fff;border-color:transparent;
+}
+
+/* detail sheet */
+.pj-modal-card{
+  border:1px solid rgba(141,185,240,.3);
+  background:radial-gradient(80% 60% at 100% 0%,rgba(141,185,240,.22),transparent 65%),radial-gradient(70% 55% at 0% 100%,rgba(245,182,158,.20),transparent 68%),var(--lav-light);
+  box-shadow:0 50px 110px rgba(15,30,54,.35), 0 1px 0 rgba(255,255,255,.8) inset;
+}
+.pj-modal-visual .pj-shot::before{display:none}
+.pj-modal-visual .pj-shot img{object-fit:contain;object-position:center}
+.pj-modal-visual .pj-visual--uiux,.pj-modal-visual .pj-visual--app,.pj-modal-visual .pj-visual--code,.pj-modal-visual .pj-visual--growth{
+  background:radial-gradient(80% 60% at 15% 10%,rgba(141,185,240,.32),transparent 65%),radial-gradient(75% 55% at 90% 92%,rgba(245,182,158,.28),transparent 68%),linear-gradient(145deg,rgba(233,232,248,.95),rgba(220,235,250,.85)) !important;
+}
+.pj-close{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s ease,color .3s ease}
+.pj-close:hover{transform:rotate(90deg) scale(1.06);background:rgba(141,185,240,.24);color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  .pj-card,.pj-card:hover,.pj-card:focus-visible{transform:none!important}
+  .pj-card::after,.pj-shot::before{display:none}
+  .pj-card .pj-shot img,.pj-more svg,.pj-close{transition:none!important}
+}
+
 @media (prefers-reduced-motion: reduce){
   .st em,.hl-serif{animation:none}
   .sc:hover,.ps:hover,.pj-card:hover,.btn-p:hover,.ncta:hover,.fsub:hover,.btn-s:hover,
@@ -1418,24 +1499,325 @@ footer::before{
     <div>
       <div class="sl">Browse projects</div>
       <h2 class="sh" style="margin-bottom:0">Pick a category. See the craft.</h2>
-      <p class="ss">Websites, UI/UX systems, apps and curated open-source builds — fresh projects are coming soon.</p>
+      <p class="ss">Websites, UI/UX systems, apps and curated open-source builds — choose a category, then open a project for the full story.</p>
     </div>
     <a class="btn-s" href="#contact" style="white-space:nowrap">Start a project</a>
   </div>
 
   <div class="pj-filters" role="tablist" aria-label="Project categories">
-    <button class="pj-filter" type="button" id="pjTabAll" role="tab" aria-selected="true" aria-controls="pjEmpty" data-filter="all" data-label="All work">All work</button>
-    <button class="pj-filter" type="button" id="pjTabWeb" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="website" data-label="Websites">Websites</button>
-    <button class="pj-filter" type="button" id="pjTabUi" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="uiux" data-label="UI / UX">UI / UX</button>
-    <button class="pj-filter" type="button" id="pjTabApp" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="app" data-label="Mobile apps">Mobile apps</button>
-    <button class="pj-filter" type="button" id="pjTabShop" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="ecommerce" data-label="E-commerce">E-commerce</button>
-    <button class="pj-filter" type="button" id="pjTabApi" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="backend" data-label="Backend &amp; API">Backend &amp; API</button>
-    <button class="pj-filter" type="button" id="pjTabGrow" role="tab" aria-selected="false" aria-controls="pjEmpty" tabindex="-1" data-filter="growth" data-label="Maintenance &amp; Growth">Maintenance &amp; Growth</button>
+    <button class="pj-filter" type="button" id="pjTabAll" role="tab" aria-selected="true" aria-controls="pjGrid" data-filter="all">All work <span>18</span></button>
+    <button class="pj-filter" type="button" id="pjTabWeb" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="website">Websites <span>3</span></button>
+    <button class="pj-filter" type="button" id="pjTabUi" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="uiux">UI / UX <span>3</span></button>
+    <button class="pj-filter" type="button" id="pjTabApp" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="app">Mobile apps <span>3</span></button>
+    <button class="pj-filter" type="button" id="pjTabShop" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="ecommerce">E-commerce <span>3</span></button>
+    <button class="pj-filter" type="button" id="pjTabApi" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="backend">Backend &amp; API <span>3</span></button>
+    <button class="pj-filter" type="button" id="pjTabGrow" role="tab" aria-selected="false" aria-controls="pjGrid" tabindex="-1" data-filter="growth">Maintenance &amp; Growth <span>3</span></button>
   </div>
 
-  <div class="pj-empty" id="pjEmpty" role="tabpanel" aria-live="polite" aria-labelledby="pjTabAll">
-    <span class="pj-empty-tag" id="pjEmptyTag">All work</span>
-    <p class="pj-empty-txt" id="pjEmptyTxt">Fresh projects are being crafted — new work will be published here soon.</p>
+  <div class="pj-grid" id="pjGrid" role="tabpanel" aria-labelledby="pjTabAll">
+    <article class="pj-card" data-cat="website" data-year="2025">
+      <div class="pj-visual" style="--a1:#8DB9F0;--a2:#F5B69E" aria-hidden="true">
+        <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>northstar.studio</span></div>
+          <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Website</span>
+        <h3 class="pj-title">Northstar Studio</h3>
+        <p class="pj-desc">A design studio portfolio with scroll-driven storytelling and a calm editorial feel.</p>
+        <div class="pj-tags"><span>React</span><span>GSAP</span><span>CMS</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="website" data-year="2025">
+      <div class="pj-visual" style="--a1:#F5B69E;--a2:#8DB9F0" aria-hidden="true">
+        <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>verdant.coffee</span></div>
+          <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Website</span>
+        <h3 class="pj-title">Verdant Coffee</h3>
+        <p class="pj-desc">A warm DTC storefront with a simple, human subscription checkout.</p>
+        <div class="pj-tags"><span>Next.js</span><span>Shopify</span><span>Stripe</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="uiux" data-year="2026">
+      <div class="pj-visual pj-visual--uiux" style="--a1:#E9E8F8;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-board"><div class="pj-board-side"><i></i><i></i><i></i><i></i></div>
+          <div class="pj-board-main"><b></b><span></span><span></span><div class="pj-swatches"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">UI / UX</span>
+        <h3 class="pj-title">Pulse Design System</h3>
+        <p class="pj-desc">Tokens, components and living docs that keep product teams in sync.</p>
+        <div class="pj-tags"><span>Figma</span><span>Tokens</span><span>Docs</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="uiux" data-year="2025">
+      <div class="pj-visual pj-visual--uiux" style="--a1:#DDEBFA;--a2:#E08A6B" aria-hidden="true">
+        <div class="pj-board"><div class="pj-board-side"><i></i><i></i><i></i><i></i></div>
+          <div class="pj-board-main"><b></b><span></span><span></span><div class="pj-swatches"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">UI / UX</span>
+        <h3 class="pj-title">Ledger Finance UI</h3>
+        <p class="pj-desc">Onboarding, dashboards and clear data states for a modern finance app.</p>
+        <div class="pj-tags"><span>Research</span><span>Figma</span><span>Prototype</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="app" data-year="2026">
+      <div class="pj-visual pj-visual--app" style="--a1:#F5B69E;--a2:#8DB9F0" aria-hidden="true">
+        <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
+          <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
+          <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Mobile app</span>
+        <h3 class="pj-title">Stride Fitness</h3>
+        <p class="pj-desc">A habit-building companion with gentle nudges and readable progress charts.</p>
+        <div class="pj-tags"><span>React Native</span><span>Charts</span><span>Haptics</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="app" data-year="2024">
+      <div class="pj-visual pj-visual--app" style="--a1:#8DB9F0;--a2:#E9E8F8" aria-hidden="true">
+        <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
+          <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
+          <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Mobile app</span>
+        <h3 class="pj-title">Wanderly Travel</h3>
+        <p class="pj-desc">Trip planning on the go, with offline guides and beautifully simple maps.</p>
+        <div class="pj-tags"><span>Flutter</span><span>Firebase</span><span>Maps</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="ecommerce" data-year="2025">
+      <div class="pj-visual" style="--a1:#8DB9F0;--a2:#E08A6B" aria-hidden="true">
+        <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>atlasoutdoor.com</span></div>
+          <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">E-commerce</span>
+        <h3 class="pj-title">Atlas Outdoor Co.</h3>
+        <p class="pj-desc">A storefront with variants, a quick cart and regional shipping rules.</p>
+        <div class="pj-tags"><span>Shopify</span><span>Next.js</span><span>Stripe</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="ecommerce" data-year="2024">
+      <div class="pj-visual" style="--a1:#F5B69E;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>bloomandbasket.com</span></div>
+          <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">E-commerce</span>
+        <h3 class="pj-title">Bloom &amp; Basket</h3>
+        <p class="pj-desc">Flower subscriptions with a friendly checkout and flexible delivery dates.</p>
+        <div class="pj-tags"><span>React</span><span>Node.js</span><span>Postgres</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="backend" data-year="2026">
+      <div class="pj-visual pj-visual--code" style="--a1:#E9E8F8;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-term"><div class="pj-term-top"><i></i><i></i><i></i><span>relay/api ~ %</span></div>
+          <div class="pj-code"><i></i><i></i><i></i><i></i><b>200 OK</b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Backend &amp; API</span>
+        <h3 class="pj-title">Relay API Platform</h3>
+        <p class="pj-desc">Auth, webhooks and sensible rate limits behind one clean developer API.</p>
+        <div class="pj-tags"><span>Node.js</span><span>Postgres</span><span>Redis</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="backend" data-year="2025">
+      <div class="pj-visual pj-visual--code" style="--a1:#8DB9F0;--a2:#F5B69E" aria-hidden="true">
+        <div class="pj-term"><div class="pj-term-top"><i></i><i></i><i></i><span>sync worker ~ %</span></div>
+          <div class="pj-code"><i></i><i></i><i></i><i></i><b>jobs: 0</b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Backend &amp; API</span>
+        <h3 class="pj-title">Ledger Sync Engine</h3>
+        <p class="pj-desc">Background jobs that keep inventory, orders and warehouses in step.</p>
+        <div class="pj-tags"><span>NestJS</span><span>Queues</span><span>AWS</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="growth" data-year="2026">
+      <div class="pj-visual pj-visual--growth" style="--a1:#8DB9F0;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-chart"><div class="pj-chart-head"><b></b><span>99.9% uptime</span></div>
+          <div class="pj-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pj-chart-foot"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Maintenance &amp; Growth</span>
+        <h3 class="pj-title">Care Plan: Northstar</h3>
+        <p class="pj-desc">Ongoing updates, uptime monitoring and small improvements every month.</p>
+        <div class="pj-tags"><span>Monitoring</span><span>SLA</span><span>CI</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="growth" data-year="2025">
+      <div class="pj-visual pj-visual--growth" style="--a1:#F5B69E;--a2:#E08A6B" aria-hidden="true">
+        <div class="pj-chart"><div class="pj-chart-head"><b></b><span>+24% CVR</span></div>
+          <div class="pj-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pj-chart-foot"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Maintenance &amp; Growth</span>
+        <h3 class="pj-title">Verdant Growth Sprint</h3>
+        <p class="pj-desc">Conversion experiments and speed work that keep compounding over time.</p>
+        <div class="pj-tags"><span>Analytics</span><span>A/B tests</span><span>Core Web Vitals</span></div>
+        <span class="pj-more">View case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    
+    
+    
+    <article class="pj-card" data-cat="uiux" data-year="2026" data-author="shadcn" data-link="https://github.com/shadcn-ui/ui" data-demo="https://ui.shadcn.com">
+      <div class="pj-visual pj-visual--uiux" style="--a1:#E9E8F8;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-shadcn-ui.png" alt="Preview of shadcn/ui" decoding="async" loading="lazy"></div>
+        <div class="pj-board"><div class="pj-board-side"><i></i><i></i><i></i><i></i></div>
+          <div class="pj-board-main"><b></b><span></span><span></span><div class="pj-swatches"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">UI / UX</span>
+        <h3 class="pj-title">shadcn/ui</h3>
+        <p class="pj-desc">Composable, accessible components with thoughtful defaults — copy it, customize it, own it.</p>
+        <div class="pj-tags"><span>React</span><span>TypeScript</span><span>Radix</span></div>
+        <a class="pj-more pj-open" href="https://ui.shadcn.com" target="_blank" rel="noopener" aria-label="Open https://ui.shadcn.com">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="website" data-year="2026" data-author="Cal.com" data-link="https://github.com/calcom/cal.diy" data-demo="https://cal.diy">
+      <div class="pj-visual" style="--a1:#8DB9F0;--a2:#E9E8F8" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-cal-com.png" alt="Preview of Cal.com" decoding="async" loading="lazy"></div>
+        <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>cal.diy</span></div>
+          <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Website</span>
+        <h3 class="pj-title">Cal.com</h3>
+        <p class="pj-desc">Open-source scheduling infrastructure with a beautifully simple booking flow.</p>
+        <div class="pj-tags"><span>Next.js</span><span>TypeScript</span><span>Scheduling</span></div>
+        <a class="pj-more pj-open" href="https://cal.diy" target="_blank" rel="noopener" aria-label="Open https://cal.diy">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="app" data-year="2026" data-author="Bluesky" data-link="https://github.com/bluesky-social/social-app" data-demo="https://bsky.app">
+      <div class="pj-visual pj-visual--app" style="--a1:#8DB9F0;--a2:#F5B69E" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-bluesky.png" alt="Preview of Bluesky Social" decoding="async" loading="lazy"></div>
+        <div class="pj-phone"><div class="pj-notch"></div><div class="pj-app-head"></div>
+          <div class="pj-app-card"><i></i><span></span></div><div class="pj-app-card"><i></i><span></span></div>
+          <div class="pj-tabs"><b></b><b></b><b></b><b></b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Mobile app</span>
+        <h3 class="pj-title">Bluesky Social</h3>
+        <p class="pj-desc">A social app for web, iOS and Android, built on an open social protocol.</p>
+        <div class="pj-tags"><span>React Native</span><span>TypeScript</span><span>AT Protocol</span></div>
+        <a class="pj-more pj-open" href="https://bsky.app" target="_blank" rel="noopener" aria-label="Open https://bsky.app">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="ecommerce" data-year="2026" data-author="Medusa" data-link="https://github.com/medusajs/medusa" data-demo="https://medusajs.com">
+      <div class="pj-visual" style="--a1:#F5B69E;--a2:#E08A6B" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-medusa.png" alt="Preview of Medusa Commerce" decoding="async" loading="lazy"></div>
+        <div class="pj-device"><div class="pj-device-top"><i></i><i></i><i></i><span>medusajs.com</span></div>
+          <div class="pj-device-body"><div class="pj-v-hero"><b></b><em></em><i></i></div><div class="pj-v-row"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">E-commerce</span>
+        <h3 class="pj-title">Medusa Commerce</h3>
+        <p class="pj-desc">A flexible headless commerce platform with composable APIs and storefronts.</p>
+        <div class="pj-tags"><span>Node.js</span><span>Commerce</span><span>React</span></div>
+        <a class="pj-more pj-open" href="https://medusajs.com" target="_blank" rel="noopener" aria-label="Open https://medusajs.com">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="backend" data-year="2026" data-author="Supabase" data-link="https://github.com/supabase/supabase" data-demo="https://supabase.com">
+      <div class="pj-visual pj-visual--code" style="--a1:#E9E8F8;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-supabase.png" alt="Preview of Supabase" decoding="async" loading="lazy"></div>
+        <div class="pj-term"><div class="pj-term-top"><i></i><i></i><i></i><span>supabase/db ~ %</span></div>
+          <div class="pj-code"><i></i><i></i><i></i><i></i><b>200 OK</b></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Backend &amp; API</span>
+        <h3 class="pj-title">Supabase</h3>
+        <p class="pj-desc">Open-source Postgres with auth, storage and realtime APIs for modern apps.</p>
+        <div class="pj-tags"><span>Postgres</span><span>Auth</span><span>Realtime</span></div>
+        <a class="pj-more pj-open" href="https://supabase.com" target="_blank" rel="noopener" aria-label="Open https://supabase.com">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="pj-card" data-cat="growth" data-year="2026" data-author="Grafana Labs" data-link="https://github.com/grafana/grafana" data-demo="https://play.grafana.org">
+      <div class="pj-visual pj-visual--growth" style="--a1:#8DB9F0;--a2:#0071E3" aria-hidden="true">
+        <div class="pj-shot"><img src="assets/project-grafana.png" alt="Preview of Grafana" decoding="async" loading="lazy"></div>
+        <div class="pj-chart"><div class="pj-chart-head"><b></b><span>live dashboards</span></div>
+          <div class="pj-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pj-chart-foot"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="pj-body">
+        <span class="pj-cat">Maintenance &amp; Growth</span>
+        <h3 class="pj-title">Grafana</h3>
+        <p class="pj-desc">Observability dashboards for metrics, logs and traces — with a rich live playground.</p>
+        <div class="pj-tags"><span>Go</span><span>Dashboards</span><span>Observability</span></div>
+        <a class="pj-more pj-open" href="https://play.grafana.org" target="_blank" rel="noopener" aria-label="Open https://play.grafana.org">Open live site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="pj-modal" id="pjModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pjModalTitle" inert>
+    <div class="pj-modal-backdrop" id="pjBackdrop"></div>
+    <div class="pj-modal-card">
+      <button class="pj-close" id="pjClose" type="button" aria-label="Close project details">&times;</button>
+      <div class="pj-modal-visual" id="pjModalVisual" aria-hidden="true"></div>
+      <div class="pj-modal-body">
+        <span class="pj-cat" id="pjModalCat"></span>
+        <h3 id="pjModalTitle"></h3>
+        <p id="pjModalDesc"></p>
+        <div class="pj-tags" id="pjModalTags"></div>
+        <div class="pj-modal-meta" id="pjModalMeta"></div>
+        <div class="pj-modal-url" id="pjModalUrl" hidden></div>
+        <a class="btn-s pj-modal-repo" id="pjModalRepo" href="#" target="_blank" rel="noopener" hidden>View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-s pj-modal-repo" id="pjModalDemo" href="#" target="_blank" rel="noopener" hidden>Live demo <svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-p" href="#contact" id="pjModalCta">Discuss a similar project</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2040,46 +2422,124 @@ footer::before{
 })();
 </script>
 <script>
-/* project categories — accessible tab pills + coming-soon state */
+/* project explorer — category filters + detail sheet, keyboard friendly */
 (function(){
+  var grid=document.getElementById('pjGrid');
+  var modal=document.getElementById('pjModal');
+  if(!grid||!modal) return;
   var tabs=[].slice.call(document.querySelectorAll('.pj-filter'));
-  var panel=document.getElementById('pjEmpty');
-  var tag=document.getElementById('pjEmptyTag');
-  var txt=document.getElementById('pjEmptyTxt');
-  if(!tabs.length || !panel || !tag || !txt) return;
-  var msgs={
-    all:'Fresh projects are being crafted — new work will be published here soon.',
-    website:'Websites — new builds are being crafted, coming soon.',
-    uiux:'UI / UX — fresh interface work is coming soon.',
-    app:'Mobile apps — new app projects are coming soon.',
-    ecommerce:'E-commerce — new storefront builds are coming soon.',
-    backend:'Backend & API — fresh engineering work is coming soon.',
-    growth:'Maintenance & Growth — new growth work is coming soon.'
-  };
-  function select(tab,focus){
-    var key=tab.getAttribute('data-filter')||'all';
+  var cards=[].slice.call(grid.querySelectorAll('.pj-card'));
+  var closeBtn=document.getElementById('pjClose');
+  var backdrop=document.getElementById('pjBackdrop');
+  var mVisual=document.getElementById('pjModalVisual');
+  var mCat=document.getElementById('pjModalCat');
+  var mTitle=document.getElementById('pjModalTitle');
+  var mDesc=document.getElementById('pjModalDesc');
+  var mTags=document.getElementById('pjModalTags');
+  var mMeta=document.getElementById('pjModalMeta');
+  var mRepo=document.getElementById('pjModalRepo');
+  var mDemo=document.getElementById('pjModalDemo');
+  var mUrl=document.getElementById('pjModalUrl');
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var lastFocus=null;
+
+  function select(category,btn){
     tabs.forEach(function(t){
-      var on=t===tab;
-      t.setAttribute('aria-selected',on?'true':'false');
-      t.tabIndex=on?0:-1;
+      var active=(t===btn);
+      t.setAttribute('aria-selected',active?'true':'false');
+      t.tabIndex=active?0:-1;
     });
-    tag.textContent=tab.getAttribute('data-label')||'All work';
-    txt.textContent=msgs[key]||msgs.all;
-    panel.setAttribute('aria-labelledby',tab.id);
-    if(focus) tab.focus();
+    grid.setAttribute('aria-labelledby',btn.id);
+    var shown=0;
+    cards.forEach(function(c){
+      var show=(category==='all'||c.getAttribute('data-cat')===category);
+      c.hidden=!show;
+      c.style.animation='none';
+      c.style.animationDelay='';
+      if(show&&!RM.matches){
+        c.style.animationDelay=(shown++*.045)+'s';
+        void c.offsetWidth;
+        c.style.animation='pjIn .42s var(--ease) both';
+      } else { c.style.animation=''; }
+    });
   }
+
   tabs.forEach(function(t){
-    t.addEventListener('click',function(){ select(t,false); });
+    t.addEventListener('click',function(){ select(t.getAttribute('data-filter'),t); });
     t.addEventListener('keydown',function(e){
       var i=tabs.indexOf(t),next=null;
       if(e.key==='ArrowRight'||e.key==='ArrowDown') next=tabs[(i+1)%tabs.length];
       else if(e.key==='ArrowLeft'||e.key==='ArrowUp') next=tabs[(i-1+tabs.length)%tabs.length];
       else if(e.key==='Home') next=tabs[0];
       else if(e.key==='End') next=tabs[tabs.length-1];
-      if(next){ e.preventDefault(); select(next,true); }
+      if(next){ e.preventDefault(); next.focus(); select(next.getAttribute('data-filter'),next); }
     });
   });
-  select(tabs[0],false);
+
+  function openProject(card){
+    lastFocus=(document.activeElement&&document.activeElement!==document.body)?document.activeElement:card;
+    var visual=card.querySelector('.pj-visual');
+    mVisual.replaceChildren(visual?visual.cloneNode(true):document.createComment(''));
+    mCat.textContent=card.querySelector('.pj-cat').textContent;
+    mTitle.textContent=card.querySelector('.pj-title').textContent;
+    mDesc.textContent=card.querySelector('.pj-desc').textContent;
+    var repoUrl=card.getAttribute('data-link');
+    var demoUrl=card.getAttribute('data-demo');
+    mMeta.textContent='Project '+(card.getAttribute('data-year')||'2025')+(repoUrl?' · Source: GitHub · By '+(card.getAttribute('data-author')||'Sourabh Kumhar'):' · Designed & built by WEBAPPSCRAFT');
+    if(mRepo){ if(repoUrl){ mRepo.href=repoUrl; mRepo.hidden=false; } else { mRepo.hidden=true; } }
+    if(mDemo){ if(demoUrl){ mDemo.href=demoUrl; mDemo.hidden=false; } else { mDemo.hidden=true; } }
+    if(mUrl){ var fullLink=demoUrl||repoUrl||''; mUrl.textContent=fullLink?fullLink:''; mUrl.hidden=!fullLink; }
+    var tags=[].map.call(card.querySelectorAll('.pj-tags span'),function(s){
+      var el=document.createElement('span');
+      el.textContent=s.textContent;
+      return el;
+    });
+    mTags.replaceChildren.apply(mTags,tags);
+    modal.removeAttribute('inert');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('pj-locked');
+    var sc=modal.querySelector('.pj-modal-card'); if(sc) sc.scrollTop=0;
+    closeBtn.focus({preventScroll:true});
+    requestAnimationFrame(function(){ var sc2=modal.querySelector('.pj-modal-card'); if(sc2) sc2.scrollTop=0; });
+  }
+  function closeProject(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    modal.setAttribute('inert','');
+    document.body.classList.remove('pj-locked');
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+
+  cards.forEach(function(c){
+    c.setAttribute('role','button');
+    c.setAttribute('tabindex','0');
+    var title=c.querySelector('.pj-title').textContent;
+    c.setAttribute('aria-label','View details for '+title);
+    c.addEventListener('click',function(){ openProject(c); });
+    c.addEventListener('keydown',function(e){
+      if(e.target!==c) return;
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openProject(c); }
+    });
+    var open=c.querySelector('.pj-open');
+    if(open) open.addEventListener('click',function(e){ e.stopPropagation(); });
+  });
+  closeBtn.addEventListener('click',closeProject);
+  backdrop.addEventListener('click',closeProject);
+  document.getElementById('pjModalCta').addEventListener('click',function(){ closeProject(); });
+  document.addEventListener('keydown',function(e){
+    if(!modal.classList.contains('open')) return;
+    if(e.key==='Escape'){ closeProject(); return; }
+    if(e.key==='Tab'){
+      var f=[].slice.call(modal.querySelectorAll('button, a[href]'));
+      if(!f.length) return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  select('all',tabs[0]);
 })();
 </script>
 </body>
